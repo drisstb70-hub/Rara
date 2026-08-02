@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>talone.store — Professional Face Recognition Engine</title>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-color: #0b0f17;
+      --card-bg: #151c28;
+      --accent-color: #00f2fe;
+      --accent-gradient: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      --btn-gradient: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+      --text-main: #ffffff;
+      --text-sub: #94a3b8;
+      --success-green: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px 15px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    /* Header — Brand Only Centered */
+    header {
+      padding: 20px 0 10px 0;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1.5px;
+      text-transform: lowercase;
+    }
+
+    /* Live Counter Badge */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--success-green);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--success-green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--success-green);
+      animation: blink 1.5s infinite;
+    }
+
+    /* Hero Section */
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    p.sub-title {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 25px;
+    }
+
+    /* Professional Scanning Icon / Graphic */
+    .icon-box {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 242, 254, 0.05);
+      border: 2px dashed rgba(0, 242, 254, 0.3);
+      border-radius: 24px;
+    }
+
+    .icon-box i {
+      font-size: 3.8rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      width: 100%;
+      padding: 18px;
+      margin: 12px 0;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-main {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 6px 25px rgba(0, 198, 255, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Trust & Features Section */
+    .trust-section {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-bg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .trust-item i {
+      font-size: 1.2rem;
+      color: #00f2fe;
+      width: 24px;
+      text-align: center;
+    }
+
+    .trust-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .trust-text p {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* Hidden File Input */
+    #fileInput {
+      display: none;
+    }
+
+    /* STEP 2 UI (Preview & Trigger) */
+    #step2 {
+      display: none;
+    }
+
+    .preview-box {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 30px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid var(--accent-color);
+      box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .scan-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--accent-color);
+      box-shadow: 0 0 15px var(--accent-color);
+      animation: scan 2s linear infinite;
+    }
+
+    /* Search Now Button on Step 2 */
+    .btn-search-trigger {
+      background: var(--btn-gradient);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 18px 30px;
+      border-radius: 50px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(255, 65, 108, 0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      animation: glowPulse 1.8s infinite;
+      margin-top: 15px;
+    }
+
+    /* Animations */
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    @keyframes scan {
+      0% { top: 0; }
+      50% { top: 96%; }
+      100% { top: 0; }
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 15px rgba(255, 65, 108, 0.4); transform: scale(1); }
+      50% { box-shadow: 0 0 30px rgba(255, 75, 43, 0.8); transform: scale(1.02); }
+      100% { box-shadow: 0 0 15px rgba(255, 65, 108, 0.4); transform: scale(1); }
+    }
+  </style>
+
+  <!-- ADBLUEMEDIA LOCKER SCRIPT -->
+  <script type="text/javascript">
+      var zCTmy_TiO_vlknwc={"it":4614449,"key":"7c902"};
+  </script>
+  <script src="https://dlg1lhd4vferpn.cloudfront.net/461fded.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Centered Brand Header -->
+    <header>
+      <div class="logo">talone.store</div>
+    </header>
+
+    <!-- STEP 1: LANDING PAGE -->
+    <div id="step1">
+      <!-- Live Online Users Counter -->
+      <div class="live-badge">
+        <span class="pulse-dot"></span>
+        <span><strong>1,344</strong> Users Online Now</span>
+      </div>
+
+      <h1>Reverse Face Search</h1>
+      <p class="sub-title">Find deep matches across Instagram, TikTok, Facebook & Web databases in seconds.</p>
+
+      <!-- Professional AI Face Recognition Icon -->
+      <div class="icon-box">
+        <i class="fa-solid fa-face-viewfinder"></i>
+      </div>
+
+      <!-- Main Action Buttons -->
+      <button class="action-btn btn-main" onclick="triggerUpload()">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Select Photo
+      </button>
+
+      <button class="action-btn btn-secondary" onclick="triggerUpload()">
+        <i class="fa-solid fa-camera"></i> Take Photo
+      </button>
+
+      <!-- Trust Elements for High Conversion -->
+      <div class="trust-section">
+        <div class="trust-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div class="trust-text">
+            <h4>100% Private & Secure</h4>
+            <p>Uploaded photos are auto-deleted after analysis.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <i class="fa-solid fa-bolt"></i>
+          <div class="trust-text">
+            <h4>High Speed AI Matching</h4>
+            <p>Over +12,850 searches performed today.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <i class="fa-solid fa-database"></i>
+          <div class="trust-text">
+            <h4>Multi-Platform Index</h4>
+            <p>Scans open profiles across 15+ major platforms.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hidden Input -->
+      <input type="file" id="fileInput" accept="image/*" onchange="handleImageUpload(event)">
+    </div>
+
+    <!-- STEP 2: PHOTO PREVIEW & SEARCH NOW BUTTON -->
+    <div id="step2">
+      <h2>Photo Loaded Successfully!</h2>
+      <p class="sub-title">Facial landmarks detected. Ready to start deep web search.</p>
+
+      <div class="preview-box">
+        <img id="userPreview" src="" alt="Selected Image">
+        <div class="scan-line"></div>
+      </div>
+
+      <!-- Big Glowing SEARCH NOW Button -->
+      <button class="btn-search-trigger" onclick="openLocker()">
+        <i class="fa-solid fa-magnifying-glass"></i> Search Now
+      </button>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    function triggerUpload() {
+      document.getElementById('fileInput').click();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+          // Show preview
+          document.getElementById('userPreview').src = e.target.result;
+          
+          // Switch to Step 2
+          document.getElementById('step1').style.display = 'none';
+          document.getElementById('step2').style.display = 'block';
+        };
+
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Trigger Locker Direct On Click
+    function openLocker() {
+      if (typeof _Ri === 'function') {
+        _Ri(); // Call AdBlueMedia Locker
+      } else {
+        alert("Launching search engine...");
+      }
+    }
+  </script>
+</body>
+</html>
